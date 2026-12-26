@@ -12,6 +12,9 @@ Public Class Form1
         'RichTextBox1.ForeColor = Color.Lime
         RichTextBox1.Font = New Font("Consolas", 10)
         RichTextBox1.WordWrap = False
+
+        RadioButton1.Checked = True
+        RadioButton2.Checked = False
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
@@ -23,14 +26,34 @@ Public Class Form1
 
         cmdProcess = New Process()
 
-        With cmdProcess.StartInfo
-            .FileName = "cmd.exe"
-            .Arguments = "/c " & TextBox1.Text
-            .UseShellExecute = False
-            .CreateNoWindow = True
-            .RedirectStandardOutput = True
-            .RedirectStandardError = True
-        End With
+        If RadioButton1.Checked Then
+            With cmdProcess.StartInfo
+                .FileName = "cmd.exe"
+                .Arguments = "/c " & TextBox1.Text
+                .UseShellExecute = False
+                .CreateNoWindow = True
+                .RedirectStandardOutput = True
+                .RedirectStandardError = True
+            End With
+        ElseIf RadioButton2.Checked Then
+            With cmdProcess.StartInfo
+                .FileName = "powershell.exe"
+                .Arguments = "/c " & TextBox1.Text
+                .UseShellExecute = False
+                .CreateNoWindow = True
+                .RedirectStandardOutput = True
+                .RedirectStandardError = True
+            End With
+        Else 'fallback if user select nothing
+            With cmdProcess.StartInfo
+                .FileName = "cmd.exe"
+                .Arguments = TextBox1.Text
+                .UseShellExecute = False
+                .CreateNoWindow = True
+                .RedirectStandardOutput = True
+                .RedirectStandardError = True
+            End With
+        End If
 
         AddHandler cmdProcess.OutputDataReceived, AddressOf OutputReceived
         AddHandler cmdProcess.ErrorDataReceived, AddressOf OutputReceived
@@ -61,5 +84,23 @@ Public Class Form1
             Button1.PerformClick()
         End If
     End Sub
-
+    Private Sub Form1_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
+        If cmdProcess IsNot Nothing AndAlso Not cmdProcess.HasExited Then
+            cmdProcess.Kill()
+        End If
+    End Sub
+    Private Sub radiothing()
+        If RadioButton1.Checked Then
+            RadioButton2.Checked = False
+        End If
+        If RadioButton2.Checked Then
+            RadioButton1.Checked = False
+        End If
+    End Sub
+    Private Sub RadioButton1_CheckedChanged(sender As Object, e As EventArgs) Handles RadioButton1.CheckedChanged
+        radiothing()
+    End Sub
+    Private Sub RadioButton2_CheckedChanged(sender As Object, e As EventArgs) Handles RadioButton2.CheckedChanged
+        radiothing()
+    End Sub
 End Class
