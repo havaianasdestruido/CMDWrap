@@ -27,6 +27,8 @@ Partial Class Form1
         Me.RichTextBox1 = New System.Windows.Forms.RichTextBox()
         Me.RadioButton1 = New System.Windows.Forms.RadioButton()
         Me.RadioButton2 = New System.Windows.Forms.RadioButton()
+        Me.TextSizeTrackBar = New System.Windows.Forms.TrackBar()
+        CType(Me.TextSizeTrackBar, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'TextBox1
@@ -51,9 +53,11 @@ Partial Class Form1
         Me.RichTextBox1.ForeColor = System.Drawing.Color.White
         Me.RichTextBox1.Location = New System.Drawing.Point(12, 12)
         Me.RichTextBox1.Name = "RichTextBox1"
-        Me.RichTextBox1.Size = New System.Drawing.Size(776, 400)
+        Me.RichTextBox1.Size = New System.Drawing.Size(725, 400)
         Me.RichTextBox1.TabIndex = 3
-        Me.RichTextBox1.Text = "CMD Wrapper --- by Pato"
+        Me.RichTextBox1.Text = "CMD Wrapper --- by Pato" & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & Global.Microsoft.VisualBasic.ChrW(10) & "                             " &
+    "                                                                                " &
+    "  quack."
         '
         'RadioButton1
         '
@@ -77,11 +81,24 @@ Partial Class Form1
         Me.RadioButton2.Text = "PS"
         Me.RadioButton2.UseVisualStyleBackColor = True
         '
+        'TextSizeTrackBar
+        '
+        Me.TextSizeTrackBar.Location = New System.Drawing.Point(743, 12)
+        Me.TextSizeTrackBar.Maximum = 20
+        Me.TextSizeTrackBar.Minimum = 5
+        Me.TextSizeTrackBar.Name = "TextSizeTrackBar"
+        Me.TextSizeTrackBar.Orientation = System.Windows.Forms.Orientation.Vertical
+        Me.TextSizeTrackBar.Size = New System.Drawing.Size(45, 400)
+        Me.TextSizeTrackBar.TabIndex = 6
+        Me.TextSizeTrackBar.TickStyle = System.Windows.Forms.TickStyle.Both
+        Me.TextSizeTrackBar.Value = 5
+        '
         'Form1
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 15.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(800, 450)
+        Me.Controls.Add(Me.TextSizeTrackBar)
         Me.Controls.Add(Me.RadioButton2)
         Me.Controls.Add(Me.RadioButton1)
         Me.Controls.Add(Me.RichTextBox1)
@@ -89,6 +106,7 @@ Partial Class Form1
         Me.Controls.Add(Me.TextBox1)
         Me.Name = "Form1"
         Me.Text = "Form1"
+        CType(Me.TextSizeTrackBar, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -99,4 +117,5 @@ Partial Class Form1
     Friend WithEvents RichTextBox1 As RichTextBox
     Friend WithEvents RadioButton1 As RadioButton
     Friend WithEvents RadioButton2 As RadioButton
+    Friend WithEvents TextSizeTrackBar As TrackBar
 End Class

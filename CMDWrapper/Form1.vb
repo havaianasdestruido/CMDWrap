@@ -156,4 +156,8 @@ Public Class Form1
             cmdProcess.Dispose()
         End If
     End Sub
+
+    Private Sub TextSizeTrackBar_Scroll(sender As Object, e As EventArgs) Handles TextSizeTrackBar.Scroll
+        RichTextBox1.Font = New Font("Consolas", TextSizeTrackBar.Value)
+    End Sub
 End Class
