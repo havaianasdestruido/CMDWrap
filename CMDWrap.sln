@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37710.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "CMDWrapper", "CMDWrapper\CMDWrapper.vbproj", "{D62AD00E-5E21-485B-A444-3281BA85C3AC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D62AD00E-5E21-485B-A444-3281BA85C3AC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D62AD00E-5E21-485B-A444-3281BA85C3AC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D62AD00E-5E21-485B-A444-3281BA85C3AC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D62AD00E-5E21-485B-A444-3281BA85C3AC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4266A941-5B75-4BEE-95FF-196C2C9B87D2}
+	EndGlobalSection
+EndGlobal
