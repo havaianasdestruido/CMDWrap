@@ -5,13 +5,21 @@ Public Class Form1
     Private WithEvents cmdProcess As Process
 
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Label1.Text = "CMD Wrapper"
+        RichTextBox1.Text = "CMD Wrapper"
+
+        RichTextBox1.ReadOnly = True
+        'RichTextBox1.BackColor = Color.Black
+        'RichTextBox1.ForeColor = Color.Lime
+        RichTextBox1.Font = New Font("Consolas", 10)
+        RichTextBox1.WordWrap = False
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         If cmdProcess IsNot Nothing AndAlso Not cmdProcess.HasExited Then
             Return
         End If
+
+        RichTextBox1.Clear()
 
         cmdProcess = New Process()
 
@@ -25,7 +33,7 @@ Public Class Form1
         End With
 
         AddHandler cmdProcess.OutputDataReceived, AddressOf OutputReceived
-        AddHandler cmdProcess.ErrorDataReceived, AddressOf ErrorReceived
+        AddHandler cmdProcess.ErrorDataReceived, AddressOf OutputReceived
 
         cmdProcess.Start()
         cmdProcess.BeginOutputReadLine()
@@ -33,18 +41,18 @@ Public Class Form1
     End Sub
 
     Private Sub OutputReceived(sender As Object, e As DataReceivedEventArgs)
-        If e.Data IsNot Nothing Then
-            Me.BeginInvoke(Sub()
-                               Label1.Text = e.Data
-                           End Sub)
-        End If
-    End Sub
+        If e.Data Is Nothing Then Return
 
-    Private Sub ErrorReceived(sender As Object, e As DataReceivedEventArgs)
-        If e.Data IsNot Nothing Then
-            Me.BeginInvoke(Sub()
-                               Label1.Text = e.Data
-                           End Sub)
-        End If
+        If RichTextBox1.IsDisposed Then Return
+
+        Try
+            RichTextBox1.BeginInvoke(Sub()
+                                         RichTextBox1.AppendText(e.Data & Environment.NewLine)
+                                         RichTextBox1.SelectionStart = RichTextBox1.TextLength
+                                         RichTextBox1.ScrollToCaret()
+                                     End Sub)
+        Catch ex As InvalidOperationException
+            ' The form may be closing.
+        End Try
     End Sub
 End Class
