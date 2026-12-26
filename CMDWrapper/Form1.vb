@@ -1,21 +1,50 @@
-﻿Public Class Form1
+﻿
+Imports System.Diagnostics
+
+Public Class Form1
+    Private WithEvents cmdProcess As Process
+
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Label1.Text = "CMD Wrapper"
     End Sub
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        Dim process As New Process()
-        process.StartInfo.FileName = "cmd.exe"
-        process.StartInfo.Arguments = "/c " & TextBox1.Text
-        process.StartInfo.RedirectStandardOutput = True
-        process.StartInfo.UseShellExecute = False
-        process.StartInfo.CreateNoWindow = True
-        process.Start()
-        'Dim output As String = process.StandardOutput.ReadToEnd()
-        'only exit when the process has finished executing
-        While Not process.HasExited
-            Label1.Text = process.StandardOutput.ReadToEnd()
-        End While
-        process.WaitForExit()
 
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        If cmdProcess IsNot Nothing AndAlso Not cmdProcess.HasExited Then
+            Return
+        End If
+
+        cmdProcess = New Process()
+
+        With cmdProcess.StartInfo
+            .FileName = "cmd.exe"
+            .Arguments = "/c " & TextBox1.Text
+            .UseShellExecute = False
+            .CreateNoWindow = True
+            .RedirectStandardOutput = True
+            .RedirectStandardError = True
+        End With
+
+        AddHandler cmdProcess.OutputDataReceived, AddressOf OutputReceived
+        AddHandler cmdProcess.ErrorDataReceived, AddressOf ErrorReceived
+
+        cmdProcess.Start()
+        cmdProcess.BeginOutputReadLine()
+        cmdProcess.BeginErrorReadLine()
+    End Sub
+
+    Private Sub OutputReceived(sender As Object, e As DataReceivedEventArgs)
+        If e.Data IsNot Nothing Then
+            Me.BeginInvoke(Sub()
+                               Label1.Text = e.Data
+                           End Sub)
+        End If
+    End Sub
+
+    Private Sub ErrorReceived(sender As Object, e As DataReceivedEventArgs)
+        If e.Data IsNot Nothing Then
+            Me.BeginInvoke(Sub()
+                               Label1.Text = e.Data
+                           End Sub)
+        End If
     End Sub
 End Class
